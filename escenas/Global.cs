@@ -92,6 +92,13 @@ public partial class Global : Node
         LoggerJuego.Trace(this.Name + " Ready.");
     }
 
+    public override void _ExitTree()
+    {
+        // Al salir del juego cerramos el fichero de log. Si después se escribe alguna línea más, se vuelve a abrir
+        // en modo añadir; como se escribe con AutoFlush, no se pierde nada aunque quede abierto al terminar.
+        LoggerJuego.CerrarFichero();
+    }
+
     private void ConfigurarGestorNotificacionLogros()
     {
         GestorLogros.LogrosDesbloqueados += GestorNotificacionLogros.MostrarLogros;
