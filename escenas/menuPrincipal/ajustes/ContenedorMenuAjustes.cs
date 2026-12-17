@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Primerjuego2D.escenas.ui.menu;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.localizacion;
 using Primerjuego2D.nucleo.sistema.configuracion;
 using Primerjuego2D.nucleo.utilidades;
@@ -137,24 +136,7 @@ public partial class ContenedorMenuAjustes : ContenedorMenu
         _ControlVerColisiones.ValorCambiado += OnControlVerColisionesValorCambiado;
     }
 
-    public override void _Input(InputEvent @event)
-    {
-        base._Input(@event);
-
-        // Solo respondemos si el menú es visible.
-        if (!this.Visible)
-            return;
-
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-        {
-            if (!_ButtonAtras.HasFocus())
-                _ButtonAtras.GrabFocus();
-            else
-                UtilidadesNodos.PulsarBoton(_ButtonAtras);
-
-            AcceptEvent();
-        }
-    }
+    protected override Button ObtenerBotonAtras() => _ButtonAtras;
 
     private void ActivarBotonGuardarSiCambio()
     {

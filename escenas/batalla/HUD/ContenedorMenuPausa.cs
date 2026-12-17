@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Godot;
 using Primerjuego2D.escenas.ui.controles;
 using Primerjuego2D.escenas.ui.menu;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
 
@@ -25,20 +24,16 @@ public partial class ContenedorMenuPausa : ContenedorMenu
         LoggerJuego.Trace(this.Name + " Ready.");
     }
 
-    public override void _Input(InputEvent @event)
+    // Atrás (Escape o B) y Pausa (Escape o Start) reanudan la partida.
+    public override void AlPulsarAtras()
     {
-        base._Input(@event);
+        UtilidadesNodos.PulsarBoton(ButtonRenaudar);
+    }
 
-        // Solo respondemos si el menú es visible.
-        if (!this.IsVisibleInTree())
-            return;
-
-        // Atrás (Escape o B en el mando) o el propio botón de pausa (Escape o Start) reanudan la partida.
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS) || @event.IsActionPressed(ConstantesAcciones.PAUSA))
-        {
-            UtilidadesNodos.PulsarBoton(ButtonRenaudar);
-            AcceptEvent();
-        }
+    public override bool AlPulsarPausa()
+    {
+        UtilidadesNodos.PulsarBoton(ButtonRenaudar);
+        return true;
     }
 
     public override List<Control> ObtenerElementosConFoco()

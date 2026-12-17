@@ -4,7 +4,6 @@ using Godot;
 using Primerjuego2D.escenas.sistema.logros;
 using Primerjuego2D.escenas.ui.controles;
 using Primerjuego2D.escenas.ui.menu;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.sistema.logros;
 using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
@@ -126,24 +125,7 @@ public partial class ContenedorMenuLogros : ContenedorMenu
         this._ButtonAtras.FocusNeighborRight = this._ButtonAtras.GetPathTo(contenedorLogro);
     }
 
-    public override void _Input(InputEvent @event)
-    {
-        base._Input(@event);
-
-        // Solo respondemos si el menú es visible.
-        if (!this.Visible)
-            return;
-
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-        {
-            if (!_ButtonAtras.HasFocus())
-                _ButtonAtras.GrabFocus();
-            else
-                UtilidadesNodos.PulsarBoton(_ButtonAtras);
-
-            AcceptEvent();
-        }
-    }
+    protected override Button ObtenerBotonAtras() => _ButtonAtras;
 
     public override Control ObtenerPrimerElementoConFoco()
     {

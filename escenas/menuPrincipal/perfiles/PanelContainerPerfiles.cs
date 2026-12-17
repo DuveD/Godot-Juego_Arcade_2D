@@ -5,6 +5,7 @@ using Primerjuego2D.escenas.ui.controles;
 using Primerjuego2D.escenas.ui.menu;
 using Primerjuego2D.nucleo.sistema.configuracion;
 using Primerjuego2D.nucleo.sistema.perfil;
+using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
 
 namespace Primerjuego2D.escenas.menuPrincipal.perfiles;
@@ -135,4 +136,19 @@ public partial class PanelContainerPerfiles : ContenedorMenu
     }
 
     public bool HaySlotPerfilActivo => _slotPerfiles.Any(p => p.Activo);
+
+    protected override Button ObtenerBotonAtras() => _buttonAtras;
+
+    public override void AlPulsarAtras()
+    {
+        // En modo borrar, Atrás sale de ese modo (desactiva el botón Borrar) en lugar de salir del menú.
+        if (_modoBorrarActivo)
+        {
+            _buttonBorrar.GrabFocus();
+            UtilidadesNodos.PulsarBoton(_buttonBorrar);
+            return;
+        }
+
+        base.AlPulsarAtras();
+    }
 }

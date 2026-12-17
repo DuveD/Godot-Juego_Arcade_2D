@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
 using Primerjuego2D.escenas.ui;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.sistema.configuracion;
 using Primerjuego2D.nucleo.sistema.perfil;
 using Primerjuego2D.nucleo.utilidades;
@@ -247,40 +246,5 @@ public partial class ContenedorMenuPerfiles : CenterContainer
         PanelContainerPerfiles.Show(seleccionarPrimerElemento, ocultarBotones);
         PanelNuevoPerfil.Hide();
         this.Show();
-    }
-
-    public override void _Input(InputEvent @event)
-    {
-        base._Input(@event);
-
-        // Solo respondemos si el menú es visible.
-        if (!this.Visible)
-            return;
-
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-        {
-            if (PanelContainerPerfiles.Visible)
-            {
-                if (_modoBorrarActivo)
-                {
-                    PanelContainerPerfiles.ButtonBorrar.GrabFocus();
-                    UtilidadesNodos.PulsarBoton(PanelContainerPerfiles.ButtonBorrar);
-                }
-                else if (!PanelContainerPerfiles.ButtonAtras.HasFocus())
-                {
-                    PanelContainerPerfiles.ButtonAtras.GrabFocus();
-                }
-                else
-                {
-                    UtilidadesNodos.PulsarBoton(PanelContainerPerfiles.ButtonAtras);
-                }
-            }
-            else if (PanelNuevoPerfil.Visible)
-            {
-                UtilidadesNodos.PulsarBoton(PanelNuevoPerfil.ButtonCancelar);
-            }
-
-            AcceptEvent();
-        }
     }
 }

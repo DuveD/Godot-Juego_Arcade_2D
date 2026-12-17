@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cfcrhp3oysfra" path="res://escenas/ui/overlays/IndicadorCarga.tscn" id="5_6k4c3"]
 [ext_resource type="PackedScene" uid="uid://4gg1aqqb4joo" path="res://escenas/ui/overlays/IndicadorGuardado.tscn" id="6_vumh8"]
 [ext_resource type="Script" uid="uid://cqjeci0poo4aw" path="res://escenas/ui/overlays/IndicadorGuardado.cs" id="7_jjgv3"]
+[ext_resource type="Script" path="res://escenas/ui/menu/GestorMenus.cs" id="8_menus"]
 
 [node name="Global" type="Node" unique_id=153871652]
 script = ExtResource("1_1qciu")
@@ -27,3 +28,7 @@ script = ExtResource("7_jjgv3")
 Intensidad = 3.0
 Frecuencia = 8.0
 Squash = 0.05
+
+[node name="GestorMenus" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("8_menus")

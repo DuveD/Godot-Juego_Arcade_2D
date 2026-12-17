@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Godot;
 using Primerjuego2D.escenas.ui.controles;
 using Primerjuego2D.escenas.ui.menu;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.sistema.estadisticas;
 using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
@@ -55,24 +54,7 @@ public partial class ContenedorMenuEstadisticas : ContenedorMenu
     }
 
 
-    public override void _Input(InputEvent @event)
-    {
-        base._Input(@event);
-
-        // Solo respondemos si el menú es visible.
-        if (!this.Visible)
-            return;
-
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-        {
-            if (!_ButtonAtras.HasFocus())
-                _ButtonAtras.GrabFocus();
-            else
-                UtilidadesNodos.PulsarBoton(_ButtonAtras);
-
-            AcceptEvent();
-        }
-    }
+    protected override Button ObtenerBotonAtras() => _ButtonAtras;
 
     public override Control ObtenerPrimerElementoConFoco()
     {

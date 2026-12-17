@@ -45,7 +45,37 @@ public abstract partial class ContenedorMenu : Container
     public override void _ExitTree()
     {
         this.VisibilityChanged -= OnVisibilityChanged;
+        Global.GestorMenus?.Quitar(this);
     }
+
+    // ================= ATRÁS Y PAUSA =================
+    // Solo los recibe el menú que está encima de todos (ver GestorMenus).
+
+    /// <summary>
+    /// Botón que se usa al pulsar Atrás (Escape o B en el mando), o null si el menú no tiene.
+    /// </summary>
+    protected virtual Button ObtenerBotonAtras() => null;
+
+    /// <summary>
+    /// Se llama al pulsar Atrás. Por defecto, la primera pulsación pone el foco en el botón de atrás
+    /// y la segunda lo pulsa, para que el jugador vea qué va a pasar antes de que pase.
+    /// </summary>
+    public virtual void AlPulsarAtras()
+    {
+        Button botonAtras = ObtenerBotonAtras();
+        if (botonAtras == null)
+            return;
+
+        if (!botonAtras.HasFocus())
+            botonAtras.GrabFocus();
+        else
+            UtilidadesNodos.PulsarBoton(botonAtras);
+    }
+
+    /// <summary>
+    /// Se llama al pulsar Pausa (Escape o Start). Devuelve true si el menú la ha usado.
+    /// </summary>
+    public virtual bool AlPulsarPausa() => false;
 
     // PostReady: se ejecuta tras layout inicial para evitar problemas de focus.
     protected virtual void PostReady()
@@ -83,6 +113,12 @@ public abstract partial class ContenedorMenu : Container
             OnMenuVisible();
         else
             OnMenuInvisible();
+
+        // Para la pila cuenta si se ve en pantalla, también cuando lo oculta o muestra su nodo padre.
+        if (this.IsVisibleInTree())
+            Global.GestorMenus?.Registrar(this);
+        else
+            Global.GestorMenus?.Quitar(this);
     }
 
     public virtual void OnMenuVisible()

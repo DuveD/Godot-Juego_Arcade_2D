@@ -85,7 +85,8 @@ public partial class BatallaControlador : Control
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed(ConstantesAcciones.PAUSA))
+        // Si ya está en pausa, el que responde es el menú de pausa (ver GestorMenus).
+        if (@event.IsActionPressed(ConstantesAcciones.PAUSA) && !this.JuegoPausado)
         {
             PausarJuego();
             AcceptEvent();

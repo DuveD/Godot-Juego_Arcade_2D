@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Godot;
 using Primerjuego2D.escenas.ui.controles;
 using Primerjuego2D.escenas.ui.menu;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
 
@@ -70,19 +69,10 @@ public partial class ContenedorConfirmacion : ContenedorMenu
         this.QueueFree();
     }
 
-    public override void _Input(InputEvent @event)
+    // En el diálogo de confirmación, Atrás cancela directamente.
+    public override void AlPulsarAtras()
     {
-        base._Input(@event);
-
-        // Solo respondemos si el menú es visible.
-        if (!this.Visible)
-            return;
-
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-        {
-            UtilidadesNodos.PulsarBoton(ButtonCancelar);
-            AcceptEvent();
-        }
+        UtilidadesNodos.PulsarBoton(ButtonCancelar);
     }
 
     public override List<Control> ObtenerElementosConFoco()

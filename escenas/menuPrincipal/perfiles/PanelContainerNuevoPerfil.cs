@@ -98,6 +98,13 @@ public partial class PanelContainerNuevoPerfil : ContenedorMenu
 
     public override Control ObtenerPrimerElementoConFoco() => _lineEdit;
 
+    // Atrás cancela la creación del perfil directamente.
+    // (Mientras se escribe en el LineEdit, lo gestiona OnLineEditGuiInput antes de que llegue aquí.)
+    public override void AlPulsarAtras()
+    {
+        UtilidadesNodos.PulsarBoton(_buttonCancelar);
+    }
+
     private void OnVisibilityChanged()
     {
         if (this.Visible)

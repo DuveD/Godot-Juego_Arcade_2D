@@ -4,6 +4,7 @@ using Godot;
 using Primerjuego2D.escenas.sistema;
 using Primerjuego2D.escenas.sistema.audio;
 using Primerjuego2D.escenas.sistema.logros;
+using Primerjuego2D.escenas.ui.menu;
 using Primerjuego2D.escenas.ui.overlays;
 using Primerjuego2D.nucleo.localizacion;
 using Primerjuego2D.nucleo.sistema.configuracion;
@@ -68,6 +69,9 @@ public partial class Global : Node
     private IndicadorGuardado _indicadorGuardado;
     public static IndicadorGuardado IndicadorGuardado => Global.Instancia._indicadorGuardado;
 
+    private GestorMenus _gestorMenus;
+    public static GestorMenus GestorMenus => Global.Instancia._gestorMenus;
+
     public Global()
     {
         Global.Instancia = this;
@@ -90,6 +94,7 @@ public partial class Global : Node
         _gestorNotificacionLogros = GetNode<GestorNotificacionLogros>("GestorNotificacionLogros");
         _indicadorCarga = GetNode<IndicadorCarga>("IndicadorCarga");
         _indicadorGuardado = GetNode<IndicadorGuardado>("IndicadorGuardado");
+        _gestorMenus = GetNode<GestorMenus>("GestorMenus");
 
         // Mostramos colisiones.
         bool verColisiones = Ajustes.VerColisiones;

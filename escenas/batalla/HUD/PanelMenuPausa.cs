@@ -38,18 +38,6 @@ public partial class PanelMenuPausa : Control
         }
     }
 
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        base._UnhandledInput(@event);
-
-        // Solo respondemos si el menú es visible.
-        if (!this.IsVisibleInTree())
-            return;
-
-        // Bloqueamos todos los eventos hacia abajo.
-        AcceptEvent();
-    }
-
     public void OnButtonAjustesPressed()
     {
         this.ContenedorMenuPausa.Hide();

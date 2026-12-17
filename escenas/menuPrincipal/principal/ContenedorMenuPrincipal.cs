@@ -5,7 +5,6 @@ using Godot;
 using Primerjuego2D.escenas.miscelaneo.animaciones;
 using Primerjuego2D.escenas.ui.controles;
 using Primerjuego2D.escenas.ui.menu;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
 
@@ -89,20 +88,8 @@ public partial class ContenedorMenuPrincipal : ContenedorMenu
         foreach (var boton in elementosConFoco.OfType<ButtonPersonalizado>())
             boton.Pressed += () => this.UltimoBotonPulsado = boton;
     }
-    public override void _Input(InputEvent @event)
-    {
-        base._Input(@event);
-
-        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-        {
-            if (!_ButtonSalir.HasFocus())
-                _ButtonSalir.GrabFocus();
-            else
-                UtilidadesNodos.PulsarBoton(_ButtonSalir);
-
-            AcceptEvent();
-        }
-    }
+    // En el menú principal, Atrás lleva al botón Salir.
+    protected override Button ObtenerBotonAtras() => _ButtonSalir;
 
     public override Control ObtenerPrimerElementoConFoco()
     {
