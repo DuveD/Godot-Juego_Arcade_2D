@@ -1,19 +1,31 @@
 
 namespace Primerjuego2D.nucleo.constantes;
 
-public class ConstantesAcciones
+/// <summary>
+/// Nombres de las acciones del Input Map. Se nombran por lo que hacen, no por la tecla:
+/// así una misma acción puede tener teclado y mando, y cambiar las teclas no obliga a tocar el código.
+/// </summary>
+public static class ConstantesAcciones
 {
-    public const string UP = "Up";
+    // ================= JUEGO (definidas en el Input Map del proyecto) =================
 
-    public const string DOWN = "Down";
+    public const string MOVER_ARRIBA = "mover_arriba";
 
-    public const string LEFT = "Left";
+    public const string MOVER_ABAJO = "mover_abajo";
 
-    public const string RIGHT = "Right";
+    public const string MOVER_IZQUIERDA = "mover_izquierda";
 
-    public const string ENTER = "Enter";
+    public const string MOVER_DERECHA = "mover_derecha";
 
-    public const string ESCAPE = "Escape"; public const string SPACE = "Space";
+    public const string PAUSA = "pausa";
 
-    public static readonly string[] ACCIONES_NAVEGACION_MENU = [UP, DOWN, LEFT, RIGHT, ESCAPE];
+    // ================= INTERFAZ (acciones que trae Godot) =================
+    // Las direcciones ya incluyen mando por defecto; a ui_accept (A) y ui_cancel (B) se les ha añadido en el Input Map del proyecto.
+
+    public const string UI_ARRIBA = "ui_up";
+
+    public const string UI_ABAJO = "ui_down";
+
+    // Escape en teclado, botón B (o equivalente) en mando.
+    public const string UI_ATRAS = "ui_cancel";
 }

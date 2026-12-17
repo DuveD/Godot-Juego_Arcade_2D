@@ -63,7 +63,7 @@ public partial class ContenedorMenuEstadisticas : ContenedorMenu
         if (!this.Visible)
             return;
 
-        if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
         {
             if (!_ButtonAtras.HasFocus())
                 _ButtonAtras.GrabFocus();

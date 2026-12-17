@@ -33,7 +33,8 @@ public partial class ContenedorMenuPausa : ContenedorMenu
         if (!this.IsVisibleInTree())
             return;
 
-        if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        // Atrás (Escape o B en el mando) o el propio botón de pausa (Escape o Start) reanudan la partida.
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS) || @event.IsActionPressed(ConstantesAcciones.PAUSA))
         {
             UtilidadesNodos.PulsarBoton(ButtonRenaudar);
             AcceptEvent();

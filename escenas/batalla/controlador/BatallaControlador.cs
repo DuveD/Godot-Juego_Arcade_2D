@@ -85,7 +85,7 @@ public partial class BatallaControlador : Control
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        if (@event.IsActionPressed(ConstantesAcciones.PAUSA))
         {
             PausarJuego();
             AcceptEvent();

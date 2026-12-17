@@ -29,6 +29,7 @@ public partial class PanelContainerNuevoPerfil : ContenedorMenu
         _lineEdit = GetNode<LineEdit>("VBoxContainer/LineEdit");
         _lineEdit.TextChanged += OnLineEditTextChanged;
         _lineEdit.GuiInput += OnLineEditGuiInput;
+        _lineEdit.TextSubmitted += OnLineEditTextSubmitted;
         _lineEdit.FocusEntered += OnLineEditFocusEntered;
 
         _buttonConfirmar = GetNode<ButtonPersonalizado>("VBoxContainer/HBoxContainer/ButtonCrearPerfilConfirmar");
@@ -51,7 +52,7 @@ public partial class PanelContainerNuevoPerfil : ContenedorMenu
 
     private void OnLineEditGuiInput(InputEvent @event)
     {
-        if (@event.IsActionPressed(ConstantesAcciones.UP))
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ARRIBA))
         {
             NodePath path = _lineEdit.FocusNeighborTop;
             if (!path.IsEmpty && _lineEdit.HasNode(path))
@@ -61,7 +62,7 @@ public partial class PanelContainerNuevoPerfil : ContenedorMenu
             }
             AcceptEvent();
         }
-        if (@event.IsActionPressed(ConstantesAcciones.DOWN))
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ABAJO))
         {
             NodePath path = _lineEdit.FocusNeighborBottom;
             if (!path.IsEmpty && _lineEdit.HasNode(path))
@@ -71,19 +72,18 @@ public partial class PanelContainerNuevoPerfil : ContenedorMenu
             }
             AcceptEvent();
         }
-        else if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        else if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
         {
             UtilidadesNodos.PulsarBoton(_buttonCancelar);
             AcceptEvent();
         }
-        else if (@event.IsActionPressed(ConstantesAcciones.ENTER))
-        {
-            if (!_buttonConfirmar.Disabled)
-            {
-                UtilidadesNodos.PulsarBoton(_buttonConfirmar);
-                AcceptEvent();
-            }
-        }
+    }
+
+    // TextSubmitted es la señal del LineEdit para Enter: no depende de ninguna acción del Input Map.
+    private void OnLineEditTextSubmitted(string texto)
+    {
+        if (!_buttonConfirmar.Disabled)
+            UtilidadesNodos.PulsarBoton(_buttonConfirmar);
     }
 
     private void OnLineEditTextChanged(string newText)

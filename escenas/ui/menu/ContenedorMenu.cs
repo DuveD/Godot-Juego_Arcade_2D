@@ -206,8 +206,9 @@ public abstract partial class ContenedorMenu : Container
 
     private void DetectarMetodoDeEntrada(InputEvent @event)
     {
-        // if (@event is InputEventKey keyEvent && UtilidadesControles.IsActionPressed(keyEvent, ConstantesAcciones.ACCIONES_NAVEGACION_MENU))
-        if (@event is InputEventKey keyEvent && keyEvent.Pressed)
+        // Teclado o mando: navegación por foco.
+        bool teclaOBotonPulsado = @event is InputEventKey { Pressed: true } || @event is InputEventJoypadButton { Pressed: true };
+        if (teclaOBotonPulsado)
         {
             if (!Global.NavegacionTeclado)
             {
@@ -219,7 +220,7 @@ public abstract partial class ContenedorMenu : Container
                 if (focoActual == null)
                 {
                     // Filtramos escape para que el contenedor recoja la ación.
-                    if (!UtilidadesControles.IsActionPressed(keyEvent, ConstantesAcciones.ESCAPE))
+                    if (!@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
                     {
                         GrabFocusUltimoElementoConFoco();
                         AcceptEvent();

@@ -93,7 +93,7 @@ public partial class ContenedorMenuPrincipal : ContenedorMenu
     {
         base._Input(@event);
 
-        if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
         {
             if (!_ButtonSalir.HasFocus())
                 _ButtonSalir.GrabFocus();

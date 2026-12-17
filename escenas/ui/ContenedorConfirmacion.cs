@@ -78,7 +78,7 @@ public partial class ContenedorConfirmacion : ContenedorMenu
         if (!this.Visible)
             return;
 
-        if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
         {
             UtilidadesNodos.PulsarBoton(ButtonCancelar);
             AcceptEvent();

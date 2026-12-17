@@ -138,23 +138,23 @@ public partial class Jugador : CharacterBody2D
 
     private void ProcessMovimiento(double delta)
     {
-        var velocidad = CalcularVectorVelocidadMedianteBotonesPulsados();
+        // GetVector combina las cuatro acciones en un vector de longitud máxima 1:
+        // con teclado da direcciones completas (y normaliza las diagonales); con stick, valores intermedios.
+        Vector2 direccion = Input.GetVector(
+            ConstantesAcciones.MOVER_IZQUIERDA,
+            ConstantesAcciones.MOVER_DERECHA,
+            ConstantesAcciones.MOVER_ARRIBA,
+            ConstantesAcciones.MOVER_ABAJO);
 
-        // Indicamos la animación inicial para que mire hacia arriba.
-        //this.AnimatedSprite2D.Animation = ANIMATION_UP;
+        bool enMovimiento = direccion != Vector2.Zero;
 
-        // Idicamos la animación según si está en movimiento o parado.
-        if (velocidad.Length() > 0)
-        {
-            velocidad = velocidad.Normalized();
-            velocidad *= this.Velocidad.Valor;
-
+        // Indicamos la animación según si está en movimiento o parado.
+        if (enMovimiento)
             this.AnimatedSprite2D.Play();
-        }
         else
-        {
             this.AnimatedSprite2D.Stop();
-        }
+
+        Vector2 velocidad = direccion * this.Velocidad.Valor;
 
         // Utilizar el valor delta asegura que el movimiento se mantenga consistente incluso si la velocidad de cuadros cambia.
         this.Position += velocidad * (float)delta;
@@ -162,81 +162,19 @@ public partial class Jugador : CharacterBody2D
         // Evitamos que el jugador se salga de la pantalla.
         this.Position = new Vector2(x: Mathf.Clamp(Position.X, 0, TamanoPantalla.X), y: Mathf.Clamp(Position.Y, 0, TamanoPantalla.Y));
 
-        // Rotamos el sprite a la dirección acorde a la velocidad de cada eje.
-        RotarSpriteADireccion(velocidad, this.AnimatedSprite2D);
+        // Parado conserva la última orientación.
+        if (enMovimiento)
+            RotarSpriteADireccion(direccion, this.AnimatedSprite2D);
     }
 
-    private static Vector2 CalcularVectorVelocidadMedianteBotonesPulsados()
+    private static void RotarSpriteADireccion(Vector2 direccion, AnimatedSprite2D animatedSprite2D)
     {
-        var velocity = Vector2.Zero; // El vector de movimiento del jugador.
+        // El sprite mira hacia arriba con rotación 0; Angle() mide desde la derecha, de ahí los 90º.
+        float angulo = direccion.Angle() + Mathf.Pi / 2;
 
-        if (Input.IsActionPressed(ConstantesAcciones.RIGHT))
-            velocity.X += 1;
-
-        if (Input.IsActionPressed(ConstantesAcciones.LEFT))
-            velocity.X -= 1;
-
-        if (Input.IsActionPressed(ConstantesAcciones.DOWN))
-            velocity.Y += 1;
-
-        if (Input.IsActionPressed(ConstantesAcciones.UP))
-            velocity.Y -= 1;
-
-        return velocity;
-    }
-
-    private static void RotarSpriteADireccion(Vector2 velocity, AnimatedSprite2D animatedSprite2D)
-    {
-        // 8 direcciones
-
-        //     -
-        // -   X   +
-        //     +
-
-        // NW  N  NE
-        // W   X   E
-        // SW  S  SE
-
-        // E
-        if (velocity.X > 0 && velocity.Y == 0)
-        {
-            animatedSprite2D.RotationDegrees = 90;
-        }
-        // NE
-        else if (velocity.X > 0 && velocity.Y < 0)
-        {
-            animatedSprite2D.RotationDegrees = 45;
-        }
-        // N
-        else if (velocity.X == 0 && velocity.Y < 0)
-        {
-            animatedSprite2D.RotationDegrees = 0;
-        }
-        // NW
-        else if (velocity.X < 0 && velocity.Y < 0)
-        {
-            animatedSprite2D.RotationDegrees = -45;
-        }
-        // W
-        else if (velocity.X < 0 && velocity.Y == 0)
-        {
-            animatedSprite2D.RotationDegrees = -90;
-        }
-        // SW
-        else if (velocity.X < 0 && velocity.Y > 0)
-        {
-            animatedSprite2D.RotationDegrees = -135;
-        }
-        // S
-        else if (velocity.X == 0 && velocity.Y > 0)
-        {
-            animatedSprite2D.RotationDegrees = 180;
-        }
-        // SE
-        else if (velocity.X > 0 && velocity.Y > 0)
-        {
-            animatedSprite2D.RotationDegrees = 135;
-        }
+        // Redondeamos a una de las 8 direcciones (cada 45º), como con el teclado:
+        // con el stick, el ángulo casi nunca es exacto y el sprite temblaría.
+        animatedSprite2D.Rotation = Mathf.Snapped(angulo, Mathf.Pi / 4);
     }
 
     private void ProcessPowerUps(double delta)

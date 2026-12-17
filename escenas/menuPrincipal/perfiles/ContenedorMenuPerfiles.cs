@@ -257,7 +257,7 @@ public partial class ContenedorMenuPerfiles : CenterContainer
         if (!this.Visible)
             return;
 
-        if (@event.IsActionPressed(ConstantesAcciones.ESCAPE))
+        if (@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
         {
             if (PanelContainerPerfiles.Visible)
             {
