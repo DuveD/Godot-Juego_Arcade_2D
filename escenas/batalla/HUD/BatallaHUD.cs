@@ -36,7 +36,7 @@ public partial class BatallaHUD : CanvasLayer
         this.LabelGameOver = GetNode<Label>("LabelGameOver");
         this.ScoreLabel = GetNode<Label>("ScoreLabel");
         this.PanelMenuPausa = GetNode<PanelMenuPausa>("PanelMenuPausa");
-        this.HBoxContainerVidas = UtilidadesNodos.ObtenerNodoPorNombre<HBoxContainer>(this, "HBoxContainerVidas");
+        this.HBoxContainerVidas = GetNode<HBoxContainer>("%HBoxContainerVidas");
 
         UtilidadesLayer.AjustarLayerNodo(this, ConstantesLayer.HUD);
         UtilidadesLayer.AjustarLayerNodo(PanelMenuPausa, ConstantesLayer.POPUPS);

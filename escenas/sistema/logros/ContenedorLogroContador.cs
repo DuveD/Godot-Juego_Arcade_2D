@@ -7,7 +7,7 @@ namespace Primerjuego2D.escenas.sistema.logros;
 public partial class ContenedorLogroContador : ContenedorLogro
 {
     private ProgressBar _ProgressBar;
-    public ProgressBar ProgressBar => _ProgressBar ??= UtilidadesNodos.ObtenerNodoPorNombre<ProgressBar>(this, "ProgressBar");
+    public ProgressBar ProgressBar => _ProgressBar ??= GetNode<ProgressBar>("%ProgressBar");
 
     public override void Inicializar(Logro logro)
     {

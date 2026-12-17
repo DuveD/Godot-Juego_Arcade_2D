@@ -42,15 +42,15 @@ public partial class ContenedorMenuAjustes : ContenedorMenu
 
     public override void _Ready()
     {
-        _ControlVolumenGeneral = UtilidadesNodos.ObtenerNodoPorNombre<ControlSlider>(this, "ControlVolumenGeneral");
-        _ControlVolumenMusica = UtilidadesNodos.ObtenerNodoPorNombre<ControlSlider>(this, "ControlVolumenMusica");
-        _ControlVolumenSonido = UtilidadesNodos.ObtenerNodoPorNombre<ControlSlider>(this, "ControlVolumenSonido");
-        _ControlLenguaje = UtilidadesNodos.ObtenerNodoPorNombre<ControlSeleccion>(this, "ControlLenguaje");
-        _ControlNivelLog = UtilidadesNodos.ObtenerNodoPorNombre<ControlSeleccion>(this, "ControlNivelLog");
-        _ControlEscribirLogEnFichero = UtilidadesNodos.ObtenerNodoPorNombre<ControlCheckButton>(this, "ControlEscribirLogEnFichero");
-        _ControlVerColisiones = UtilidadesNodos.ObtenerNodoPorNombre<ControlCheckButton>(this, "ControlVerColisiones");
-        _ButtonAtras = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonAtras");
-        _ButtonGuardar = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonGuardar");
+        _ControlVolumenGeneral = GetNode<ControlSlider>("%ControlVolumenGeneral");
+        _ControlVolumenMusica = GetNode<ControlSlider>("%ControlVolumenMusica");
+        _ControlVolumenSonido = GetNode<ControlSlider>("%ControlVolumenSonido");
+        _ControlLenguaje = GetNode<ControlSeleccion>("%ControlLenguaje");
+        _ControlNivelLog = GetNode<ControlSeleccion>("%ControlNivelLog");
+        _ControlEscribirLogEnFichero = GetNode<ControlCheckButton>("%ControlEscribirLogEnFichero");
+        _ControlVerColisiones = GetNode<ControlCheckButton>("%ControlVerColisiones");
+        _ButtonAtras = GetNode<ButtonPersonalizado>("%ButtonAtras");
+        _ButtonGuardar = GetNode<ButtonPersonalizado>("%ButtonGuardar");
 
         CargarOpcionesLenguaje();
         CargarOpcionesNivelLog();

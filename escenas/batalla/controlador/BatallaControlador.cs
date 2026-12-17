@@ -60,6 +60,8 @@ public partial class BatallaControlador : Control
         }
     }
 
+    // Nodos hermanos en la escena Batalla: se asignan en el inspector (Batalla.tscn).
+    [Export]
     private BatallaHUD BatallaHUD;
 
     private SpawnEnemigos SpawnEnemigos;
@@ -68,17 +70,16 @@ public partial class BatallaControlador : Control
 
     private SpawnPowerUps SpawnPowerUps;
 
+    [Export]
     private Jugador Jugador;
 
     public override void _Ready()
     {
         LoggerJuego.Trace(this.Name + " Ready.");
 
-        this.BatallaHUD = GetNode<BatallaHUD>("../BatallaHUD");
         this.SpawnEnemigos = GetNode<SpawnEnemigos>("SpawnEnemigos");
         this.SpawnMonedas = GetNode<SpawnMonedas>("SpawnMonedas");
         this.SpawnPowerUps = GetNode<SpawnPowerUps>("SpawnPowerUps");
-        this.Jugador = GetNode<Jugador>("../Jugador");
 
         GestorEstadisticas.InicializarPartida();
     }

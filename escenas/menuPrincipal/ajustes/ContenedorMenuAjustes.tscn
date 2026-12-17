@@ -84,6 +84,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ControlVolumenGeneral" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=1343561923 instance=ExtResource("3_jfb1r")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.volumenGeneral"
@@ -98,6 +99,7 @@ focus_behavior_recursive = 2
 focus_neighbor_bottom = NodePath("../../ControlVolumenMusica/HSlider")
 
 [node name="ControlVolumenMusica" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=1120751110 instance=ExtResource("3_jfb1r")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.volumenMusica"
@@ -113,6 +115,7 @@ focus_neighbor_top = NodePath("../../ControlVolumenGeneral/HSlider")
 focus_neighbor_bottom = NodePath("../../ControlVolumenSonido/HSlider")
 
 [node name="ControlVolumenSonido" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=926784714 instance=ExtResource("3_jfb1r")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.volumenEfectos"
@@ -136,6 +139,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ControlLenguaje" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=323497956 instance=ExtResource("5_lbyp5")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.lenguaje"
@@ -157,6 +161,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ControlNivelLog" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=868601358 instance=ExtResource("5_lbyp5")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.nivelLog"
@@ -170,6 +175,7 @@ focus_neighbor_bottom = NodePath("../../ControlEscribirLogEnFichero/CheckButton"
 theme_override_fonts/font = ExtResource("4_cb0ic")
 
 [node name="ControlEscribirLogEnFichero" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=1746980462 instance=ExtResource("6_nncg4")]
+unique_name_in_owner = true
 layout_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.escribirLogEnFichero"
 
@@ -178,6 +184,7 @@ focus_neighbor_top = NodePath("../../ControlNivelLog/OptionButton")
 focus_neighbor_bottom = NodePath("../../ControlVerColisiones/CheckButton")
 
 [node name="ControlVerColisiones" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=1760696775 instance=ExtResource("6_nncg4")]
+unique_name_in_owner = true
 process_mode = 3
 layout_mode = 2
 TextoLabel = "MenuPrincipal.ajustes.verColisiones"
@@ -191,6 +198,7 @@ focus_neighbor_bottom = NodePath("../../HBoxContainer/ButtonAtras")
 layout_mode = 2
 
 [node name="ButtonAtras" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/HBoxContainer" unique_id=1883650671 instance=ExtResource("6_uf0bd")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -208,6 +216,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ButtonGuardar" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/HBoxContainer" unique_id=429908102 instance=ExtResource("6_uf0bd")]
+unique_name_in_owner = true
 visible = false
 clip_contents = true
 custom_minimum_size = Vector2(100, 0)

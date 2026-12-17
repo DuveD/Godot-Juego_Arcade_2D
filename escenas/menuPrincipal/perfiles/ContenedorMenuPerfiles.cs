@@ -30,7 +30,7 @@ public partial class ContenedorMenuPerfiles : CenterContainer
 
     public override void _Ready()
     {
-        Titulo = GetNode<Label>("PanelContainerPerfiles/VBoxContainer/Titulo");
+        Titulo = GetNode<Label>("%Titulo");
         PanelContainerPerfiles = GetNode<PanelContainerPerfiles>("PanelContainerPerfiles");
         PanelNuevoPerfil = GetNode<PanelContainerNuevoPerfil>("PanelContainerNuevoPerfil");
 

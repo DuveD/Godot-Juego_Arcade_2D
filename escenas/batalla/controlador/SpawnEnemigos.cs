@@ -25,7 +25,7 @@ public partial class SpawnEnemigos : Control
         LoggerJuego.Trace(this.Name + " Ready.");
 
         this.TimerSpawnEnemigo = GetNode<Timer>("TimerSpawnEnemigo");
-        this.EnemySpawnLocation = GetNode<PathFollow2D>("EnemyPath/EnemySpawnLocation");
+        this.EnemySpawnLocation = GetNode<PathFollow2D>("%EnemySpawnLocation");
 
         this.TimerSpawnEnemigo.Timeout += SpawnEnemigo;
     }

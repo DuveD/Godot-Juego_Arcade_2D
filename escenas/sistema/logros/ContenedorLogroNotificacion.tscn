@@ -25,6 +25,7 @@ theme_override_constants/separation = 6
 alignment = 1
 
 [node name="Nombre" type="Label" parent="VBoxContainer" unique_id=2143004028]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_43v20")
 theme_override_font_sizes/font_size = 20
@@ -32,5 +33,6 @@ text = "Nombre Logro"
 autowrap_mode = 2
 
 [node name="Descripcion" type="Label" parent="VBoxContainer" unique_id=602291196]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Esta es la descripción del logro"

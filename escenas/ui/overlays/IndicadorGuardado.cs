@@ -19,7 +19,7 @@ public partial class IndicadorGuardado : CanvasLayer
 
     public override void _Ready()
     {
-        _icono = GetNode<TextureRect>("MarginContainer/Control/TextureRect");
+        _icono = GetNode<TextureRect>("%TextureRect");
 
         _posicionOriginal = _icono.Position;
         _escalaOriginal = _icono.Scale;

@@ -14,10 +14,10 @@ public partial class ContenedorLogro : PanelContainer
     public StyleBox StyleFocus;
 
     private Label _LabelNombre;
-    public Label LabelNombre => _LabelNombre ??= UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "Nombre");
+    public Label LabelNombre => _LabelNombre ??= GetNode<Label>("%Nombre");
 
     private Label _LabelDescripcion;
-    public Label LabelDescripcion => _LabelDescripcion ??= UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "Descripcion");
+    public Label LabelDescripcion => _LabelDescripcion ??= GetNode<Label>("%Descripcion");
 
     public override void _Ready()
     {

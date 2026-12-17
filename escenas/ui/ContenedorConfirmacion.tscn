@@ -38,6 +38,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="MensajeConfirmacion" type="Label" parent="VBoxContainer" unique_id=132261643]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_vcuqh")
 theme_override_font_sizes/font_size = 30
@@ -59,6 +60,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="ButtonConfirmar" parent="VBoxContainer/PanelContainerMargin/PanelContainerContentSize/HBoxContainer" unique_id=1115953404 instance=ExtResource("3_piy7o")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_right = NodePath("../ButtonCancelar")
@@ -69,6 +71,7 @@ NombreSonidoOnMouseEntered = "kick.mp3"
 NombreSonidoOnPressed = "digital_click.mp3"
 
 [node name="ButtonCancelar" parent="VBoxContainer/PanelContainerMargin/PanelContainerContentSize/HBoxContainer" unique_id=372458247 instance=ExtResource("3_piy7o")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_left = NodePath("../ButtonConfirmar")

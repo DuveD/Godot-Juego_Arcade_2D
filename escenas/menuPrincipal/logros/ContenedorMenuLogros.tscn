@@ -88,6 +88,7 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_64n87")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="PanelContainerMargin/VBoxContainer/PanelContainerMarginInterno" unique_id=1481686772]
+unique_name_in_owner = true
 process_mode = 3
 clip_contents = false
 layout_mode = 2
@@ -104,6 +105,7 @@ theme = SubResource("Theme_oupjs")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_6ip4d")
 
 [node name="VBoxContainerLogros" type="VBoxContainer" parent="PanelContainerMargin/VBoxContainer/PanelContainerMarginInterno/ScrollContainer/PanelContainerContentSizeInterno" unique_id=25649729]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 18
 
@@ -111,6 +113,7 @@ theme_override_constants/separation = 18
 layout_mode = 2
 
 [node name="ButtonAtras" parent="PanelContainerMargin/VBoxContainer/HBoxContainer" unique_id=18357805 instance=ExtResource("3_21hau")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2

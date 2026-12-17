@@ -93,6 +93,7 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_v7ugp")
 
 [node name="HBoxContainerVidas" type="HBoxContainer" parent="ContenedorVidas/PanelContainerContentSize" unique_id=1339892714]
+unique_name_in_owner = true
 layout_direction = 2
 layout_mode = 2
 theme_override_constants/separation = 10
@@ -162,6 +163,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="ButtonRenaudar" parent="PanelMenuPausa/ContenedorMenuPausa/VBoxContainer/PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=306904461 instance=ExtResource("3_pb27p")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../ButtonAjustes")
 theme_override_fonts/font = ExtResource("1_gg8ny")
@@ -171,6 +173,7 @@ NombreSonidoOnMouseEntered = "kick.mp3"
 NombreSonidoOnPressed = "digital_click.mp3"
 
 [node name="ButtonAjustes" parent="PanelMenuPausa/ContenedorMenuPausa/VBoxContainer/PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=45448291 instance=ExtResource("3_pb27p")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../ButtonRenaudar")
 focus_neighbor_bottom = NodePath("../ButtonSalir")
@@ -181,6 +184,7 @@ NombreSonidoOnMouseEntered = "kick.mp3"
 NombreSonidoOnPressed = "digital_click.mp3"
 
 [node name="ButtonSalir" parent="PanelMenuPausa/ContenedorMenuPausa/VBoxContainer/PanelContainerMargin/PanelContainerContentSize/VBoxContainer" unique_id=59849302 instance=ExtResource("3_pb27p")]
+unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../ButtonAjustes")
 theme_override_fonts/font = ExtResource("1_gg8ny")

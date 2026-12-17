@@ -16,7 +16,7 @@ public partial class IndicadorCarga : CanvasLayer
 
     public override void _Ready()
     {
-        _icono = GetNode<TextureRect>("MarginContainer/Control/TextureRect");
+        _icono = GetNode<TextureRect>("%TextureRect");
         EsconderInmediato();
     }
 

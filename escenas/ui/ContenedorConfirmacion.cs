@@ -34,9 +34,9 @@ public partial class ContenedorConfirmacion : ContenedorMenu
     {
         SetProcessUnhandledInput(true);
 
-        LabelMensaje = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "MensajeConfirmacion");
-        ButtonConfirmar = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonConfirmar");
-        ButtonCancelar = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonCancelar");
+        LabelMensaje = GetNode<Label>("%MensajeConfirmacion");
+        ButtonConfirmar = GetNode<ButtonPersonalizado>("%ButtonConfirmar");
+        ButtonCancelar = GetNode<ButtonPersonalizado>("%ButtonCancelar");
 
         base._Ready();
 

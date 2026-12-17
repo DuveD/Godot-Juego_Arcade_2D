@@ -19,6 +19,7 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/Control" unique_id=335639708]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 0
 offset_right = 40.0

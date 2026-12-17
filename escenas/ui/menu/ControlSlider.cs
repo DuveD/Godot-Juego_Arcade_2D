@@ -106,13 +106,13 @@ public partial class ControlSlider : VBoxContainer
     {
         LoggerJuego.Trace($"{Name} Ready.");
 
-        this.Label = UtilidadesNodos.ObtenerNodoDeTipo<Label>(this);
+        this.Label = GetNode<Label>("%Label");
         this.Label.Text = _textoLabel;
 
-        this.SpinBox = UtilidadesNodos.ObtenerNodoDeTipo<SpinBox>(this);
+        this.SpinBox = GetNode<SpinBox>("%SpinBox");
         this.SpinBox.Visible = _mostrarValorNumerico;
 
-        this.SliderVolumen = UtilidadesNodos.ObtenerNodoDeTipo<HSliderPersonalizado>(this);
+        this.SliderVolumen = GetNode<HSliderPersonalizado>("%HSlider");
 
         AplicarRango();
         SetValorInterno(_valor, emitirSenal: false);

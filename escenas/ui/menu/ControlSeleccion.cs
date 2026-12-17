@@ -28,11 +28,11 @@ public partial class ControlSeleccion : HBoxContainer
     }
 
     private Label _label;
-    public Label Label => _label ??= UtilidadesNodos.ObtenerNodoDeTipo<Label>(this);
+    public Label Label => _label ??= GetNode<Label>("%Label");
 
     private OptionButtonPersonalizado _optionButton;
     public OptionButtonPersonalizado OptionButton =>
-        _optionButton ??= UtilidadesNodos.ObtenerNodoDeTipo<OptionButtonPersonalizado>(this);
+        _optionButton ??= GetNode<OptionButtonPersonalizado>("%OptionButton");
 
     public override void _Ready()
     {

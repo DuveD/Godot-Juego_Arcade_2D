@@ -46,8 +46,10 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_ne2vf")
 process_mode = 1
 script = ExtResource("1_jxdra")
 
-[node name="BatallaControlador" parent="." unique_id=180053453 instance=ExtResource("5_kuqqq")]
+[node name="BatallaControlador" parent="." unique_id=180053453 node_paths=PackedStringArray("BatallaHUD", "Jugador") instance=ExtResource("5_kuqqq")]
 process_mode = 0
+BatallaHUD = NodePath("../BatallaHUD")
+Jugador = NodePath("../Jugador")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -68,6 +70,7 @@ PackedSceneEnemigo = ExtResource("2_7rrnp")
 curve = SubResource("Curve2D_w0at3")
 
 [node name="EnemySpawnLocation" type="PathFollow2D" parent="BatallaControlador/SpawnEnemigos/EnemyPath" unique_id=302504017]
+unique_name_in_owner = true
 
 [node name="TimerSpawnEnemigo" type="Timer" parent="BatallaControlador/SpawnEnemigos" unique_id=987736534]
 wait_time = 0.5

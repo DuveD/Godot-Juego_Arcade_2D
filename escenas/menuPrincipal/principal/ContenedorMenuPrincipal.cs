@@ -23,20 +23,21 @@ public partial class ContenedorMenuPrincipal : ContenedorMenu
     private ButtonPersonalizado _ButtonEstadisticas;
     private ButtonPersonalizado _ButtonSalir;
 
+    // Nodo hermano en la escena MenuPrincipal: se asigna en el inspector (MenuPrincipal.tscn).
+    [Export]
     private AnimacionCrtShutdown _AnimacionCrtShutdown;
 
     public ButtonPersonalizado UltimoBotonPulsado;
 
     public override void _Ready()
     {
-        _ButtonEmpezarPartida = UtilidadesNodos.ObtenerNodoPorNombre<ButtonEmpezarPartida>(this, "ButtonEmpezarPartida");
-        _ButtonEmpezarPartidaSinPerfil = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonEmpezarPartidaSinPerfil");
-        _ButtonPerfil = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonPerfil");
-        _ButtonAjustes = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonAjustes");
-        _ButtonLogros = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonLogros");
-        _ButtonEstadisticas = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonEstadisticas");
-        _ButtonSalir = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonSalir");
-        _AnimacionCrtShutdown = GetNode<AnimacionCrtShutdown>("../AnimacionCrtShutdown");
+        _ButtonEmpezarPartida = GetNode<ButtonEmpezarPartida>("%ButtonEmpezarPartida");
+        _ButtonEmpezarPartidaSinPerfil = GetNode<ButtonPersonalizado>("%ButtonEmpezarPartidaSinPerfil");
+        _ButtonPerfil = GetNode<ButtonPersonalizado>("%ButtonPerfil");
+        _ButtonAjustes = GetNode<ButtonPersonalizado>("%ButtonAjustes");
+        _ButtonLogros = GetNode<ButtonPersonalizado>("%ButtonLogros");
+        _ButtonEstadisticas = GetNode<ButtonPersonalizado>("%ButtonEstadisticas");
+        _ButtonSalir = GetNode<ButtonPersonalizado>("%ButtonSalir");
 
         this.VisibilityChanged += OnVisibilityChanged;
         Global.Instancia.OnCambioPerfilActivo += CalcularEstadosBotonesSinPerfil;

@@ -15,9 +15,9 @@ public partial class ContenedorMenuPausa : ContenedorMenu
 
     public override void _Ready()
     {
-        ButtonRenaudar = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonRenaudar");
-        ButtonAjustes = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonAjustes");
-        ButtonSalir = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonSalir");
+        ButtonRenaudar = GetNode<ButtonPersonalizado>("%ButtonRenaudar");
+        ButtonAjustes = GetNode<ButtonPersonalizado>("%ButtonAjustes");
+        ButtonSalir = GetNode<ButtonPersonalizado>("%ButtonSalir");
 
         base._Ready();
 

@@ -199,6 +199,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LabelPartidasJugadasValor" type="Label" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/PanelContainerMarginInterno/PanelContainerContentSizeInterno/VBoxContainer/ContainerPartidasJugadas" unique_id=299187884]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s6ov0")
 theme_override_font_sizes/font_size = 18
@@ -222,6 +223,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LabelMejorPuntuacionValor" type="Label" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/PanelContainerMarginInterno/PanelContainerContentSizeInterno/VBoxContainer/ContainerMejorPuntuacion" unique_id=832396]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s6ov0")
 theme_override_font_sizes/font_size = 18
@@ -245,6 +247,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LabelMonedasRecogidasValor" type="Label" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/PanelContainerMarginInterno/PanelContainerContentSizeInterno/VBoxContainer/ContainerMonedasRecogidas" unique_id=1026316263]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s6ov0")
 theme_override_font_sizes/font_size = 18
@@ -297,6 +300,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LabelMonedasEspecialesRecogidasValor" type="Label" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/PanelContainerMarginInterno/PanelContainerContentSizeInterno/VBoxContainer/ContainerMonedasEspecialesRecogidas" unique_id=601139736]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s6ov0")
 theme_override_font_sizes/font_size = 18
@@ -352,6 +356,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="LabelEnemigosDerrotadosValor" type="Label" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/PanelContainerMarginInterno/PanelContainerContentSizeInterno/VBoxContainer/ContainerEnemigosDerrotados" unique_id=189308582]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s6ov0")
 theme_override_font_sizes/font_size = 18
@@ -385,6 +390,7 @@ autoplay = &"AnimacionEnemigo"
 layout_mode = 2
 
 [node name="ButtonAtras" parent="PanelContainerMargin/PanelContainerContentSize/VBoxContainer/HBoxContainer" unique_id=2054697500 instance=ExtResource("3_dl8u0")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2

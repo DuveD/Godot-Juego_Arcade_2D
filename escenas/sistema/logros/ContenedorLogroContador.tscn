@@ -27,6 +27,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 6
 
 [node name="Nombre" type="Label" parent="VBoxContainer" unique_id=796920431]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("2_eaoi4")
@@ -35,9 +36,11 @@ text = "Nombre Logro"
 autowrap_mode = 2
 
 [node name="Descripcion" type="Label" parent="VBoxContainer" unique_id=891835331]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Esta es la descripción del logro"
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=1341652783]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12

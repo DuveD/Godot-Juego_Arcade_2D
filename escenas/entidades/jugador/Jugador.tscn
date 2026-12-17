@@ -57,6 +57,7 @@ collision_layer = 0
 collision_mask = 100
 
 [node name="HitBoxCollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1269301087]
+unique_name_in_owner = true
 shape = SubResource("CapsuleShape2D_nbws6")
 
 [node name="ExplosionMuerte" type="CPUParticles2D" parent="." unique_id=1976695333]

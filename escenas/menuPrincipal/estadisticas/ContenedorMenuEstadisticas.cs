@@ -20,12 +20,12 @@ public partial class ContenedorMenuEstadisticas : ContenedorMenu
 
     public override void _Ready()
     {
-        _LabelPartidasJugadasValor = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelPartidasJugadasValor");
-        _LabelMejorPuntuacionValor = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelMejorPuntuacionValor");
-        _LabelMonedasRecogidasValor = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelMonedasRecogidasValor");
-        _LabelMonedasEspecialesRecogidasValor = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelMonedasEspecialesRecogidasValor");
-        _LabelEnemigosDerrotadosValor = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelEnemigosDerrotadosValor");
-        _ButtonAtras = UtilidadesNodos.ObtenerNodoPorNombre<ButtonPersonalizado>(this, "ButtonAtras");
+        _LabelPartidasJugadasValor = GetNode<Label>("%LabelPartidasJugadasValor");
+        _LabelMejorPuntuacionValor = GetNode<Label>("%LabelMejorPuntuacionValor");
+        _LabelMonedasRecogidasValor = GetNode<Label>("%LabelMonedasRecogidasValor");
+        _LabelMonedasEspecialesRecogidasValor = GetNode<Label>("%LabelMonedasEspecialesRecogidasValor");
+        _LabelEnemigosDerrotadosValor = GetNode<Label>("%LabelEnemigosDerrotadosValor");
+        _ButtonAtras = GetNode<ButtonPersonalizado>("%ButtonAtras");
 
         base._Ready();
 

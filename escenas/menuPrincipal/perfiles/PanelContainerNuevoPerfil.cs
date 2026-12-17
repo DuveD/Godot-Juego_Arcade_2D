@@ -26,16 +26,16 @@ public partial class PanelContainerNuevoPerfil : ContenedorMenu
 
     public override void _Ready()
     {
-        _lineEdit = GetNode<LineEdit>("VBoxContainer/LineEdit");
+        _lineEdit = GetNode<LineEdit>("%LineEdit");
         _lineEdit.TextChanged += OnLineEditTextChanged;
         _lineEdit.GuiInput += OnLineEditGuiInput;
         _lineEdit.TextSubmitted += OnLineEditTextSubmitted;
         _lineEdit.FocusEntered += OnLineEditFocusEntered;
 
-        _buttonConfirmar = GetNode<ButtonPersonalizado>("VBoxContainer/HBoxContainer/ButtonCrearPerfilConfirmar");
+        _buttonConfirmar = GetNode<ButtonPersonalizado>("%ButtonCrearPerfilConfirmar");
         _buttonConfirmar.Pressed += () => EmitSignal(SignalName.OnButtonConfirmarPressed, _lineEdit.Text);
 
-        _buttonCancelar = GetNode<ButtonPersonalizado>("VBoxContainer/HBoxContainer/ButtonCrearPerfilCancelar");
+        _buttonCancelar = GetNode<ButtonPersonalizado>("%ButtonCrearPerfilCancelar");
         _buttonCancelar.Pressed += () => EmitSignal(SignalName.OnButtonCancelarPressed);
 
         this.VisibilityChanged += OnVisibilityChanged;

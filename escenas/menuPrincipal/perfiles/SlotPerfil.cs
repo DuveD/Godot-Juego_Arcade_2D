@@ -63,13 +63,13 @@ public partial class SlotPerfil : ButtonPersonalizado
 
     public override void _Ready()
     {
-        _labelNombre = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelNombre");
-        _labelFechaUltimaPartidaFecha = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelFechaUltimaPartidaFecha");
-        _labelPartidasJugadasNumero = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelPartidasJugadasNumero");
-        _labelMonedasRecogidas = UtilidadesNodos.ObtenerNodoPorNombre<Label>(this, "LabelMonedasRecogidas");
+        _labelNombre = GetNode<Label>("%LabelNombre");
+        _labelFechaUltimaPartidaFecha = GetNode<Label>("%LabelFechaUltimaPartidaFecha");
+        _labelPartidasJugadasNumero = GetNode<Label>("%LabelPartidasJugadasNumero");
+        _labelMonedasRecogidas = GetNode<Label>("%LabelMonedasRecogidas");
         _contenedorInformacion = GetNode<PanelContainer>("ContenedorInformacion");
         _contenedorVacio = GetNode<PanelContainer>("ContenedorVacio");
-        _animationPlayer = GetNode<AnimationPlayer>("ContenedorInformacion/VBoxContainer/HBoxContainerDatos/Control/TextureRectMonedaNormal/AnimationPlayer");
+        _animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
 
         _estiloDesactivado = GetThemeStylebox("disabled");
 

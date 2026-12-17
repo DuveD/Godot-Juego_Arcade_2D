@@ -79,6 +79,7 @@ layout_mode = 2
 theme_override_constants/separation = 15
 
 [node name="Titulo" type="Label" parent="PanelContainerPerfiles/VBoxContainer" unique_id=1223678050]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_tnwug")
 theme_override_font_sizes/font_size = 24
@@ -92,6 +93,7 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="SlotPerfil1" parent="PanelContainerPerfiles/VBoxContainer/ContainerPerfiles" unique_id=1529607503 instance=ExtResource("3_1ojfe")]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(325, 103)
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../SlotPerfil2")
@@ -100,6 +102,7 @@ NombreSonidoOnMouseEntered = "kick.mp3"
 NombreSonidoOnPressed = "digital_click.mp3"
 
 [node name="SlotPerfil2" parent="PanelContainerPerfiles/VBoxContainer/ContainerPerfiles" unique_id=763948281 instance=ExtResource("3_1ojfe")]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(325, 103)
 layout_mode = 2
 focus_neighbor_top = NodePath("../SlotPerfil1")
@@ -109,6 +112,7 @@ NombreSonidoOnMouseEntered = "kick.mp3"
 NombreSonidoOnPressed = "digital_click.mp3"
 
 [node name="SlotPerfil3" parent="PanelContainerPerfiles/VBoxContainer/ContainerPerfiles" unique_id=353044484 instance=ExtResource("3_1ojfe")]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(325, 103)
 layout_mode = 2
 focus_neighbor_top = NodePath("../SlotPerfil2")
@@ -118,10 +122,12 @@ NombreSonidoOnMouseEntered = "kick.mp3"
 NombreSonidoOnPressed = "digital_click.mp3"
 
 [node name="ContainerBotones" type="HBoxContainer" parent="PanelContainerPerfiles/VBoxContainer" unique_id=1174201466]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="ButtonAtras" parent="PanelContainerPerfiles/VBoxContainer/ContainerBotones" unique_id=1912889906 instance=ExtResource("3_ruag3")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
@@ -139,6 +145,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ButtonBorrar" parent="PanelContainerPerfiles/VBoxContainer/ContainerBotones" unique_id=103252130 instance=ExtResource("3_ruag3")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
@@ -173,6 +180,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="LineEdit" type="LineEdit" parent="PanelContainerNuevoPerfil/VBoxContainer" unique_id=1878329588]
+unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
@@ -186,6 +194,7 @@ alignment = 1
 layout_mode = 2
 
 [node name="ButtonCrearPerfilConfirmar" parent="PanelContainerNuevoPerfil/VBoxContainer/HBoxContainer" unique_id=770079417 instance=ExtResource("3_ruag3")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -204,6 +213,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ButtonCrearPerfilCancelar" parent="PanelContainerNuevoPerfil/VBoxContainer/HBoxContainer" unique_id=619251522 instance=ExtResource("3_ruag3")]
+unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2

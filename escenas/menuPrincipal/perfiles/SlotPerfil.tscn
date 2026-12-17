@@ -87,6 +87,7 @@ theme_override_constants/separation = 0
 alignment = 1
 
 [node name="LabelNombre" type="Label" parent="ContenedorInformacion/VBoxContainer" unique_id=1063481383]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_fonts/font = ExtResource("1_nmxy3")
@@ -104,6 +105,7 @@ text = "SlotPerfil.ultimaPartida"
 vertical_alignment = 1
 
 [node name="LabelFechaUltimaPartidaFecha" type="Label" parent="ContenedorInformacion/VBoxContainer/HBoxContainerFecha" unique_id=322930828]
+unique_name_in_owner = true
 layout_mode = 2
 text = "-"
 vertical_alignment = 1
@@ -119,6 +121,7 @@ text = "SlotPerfil.partidasJugadas"
 vertical_alignment = 1
 
 [node name="LabelPartidasJugadasNumero" type="Label" parent="ContenedorInformacion/VBoxContainer/HBoxContainerDatos" unique_id=229332598]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
 text = "0"
@@ -131,6 +134,7 @@ mouse_filter = 2
 mouse_force_pass_scroll_events = false
 
 [node name="LabelMonedasRecogidas" type="Label" parent="ContenedorInformacion/VBoxContainer/HBoxContainerDatos" unique_id=2021402682]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_5ms3b")
 theme_override_font_sizes/font_size = 20
@@ -156,6 +160,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ContenedorInformacion/VBoxContainer/HBoxContainerDatos/Control/TextureRectMonedaNormal" unique_id=1377569754]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_q0m6h")
 
 [node name="ContenedorVacio" type="PanelContainer" parent="." unique_id=2009857242]

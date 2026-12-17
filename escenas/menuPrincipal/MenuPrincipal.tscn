@@ -17,8 +17,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4116w")
 
-[node name="ContenedorMenuPrincipal" parent="." unique_id=616325078 instance=ExtResource("2_oupjs")]
+[node name="ContenedorMenuPrincipal" parent="." unique_id=616325078 node_paths=PackedStringArray("_AnimacionCrtShutdown") instance=ExtResource("2_oupjs")]
 layout_mode = 1
+_AnimacionCrtShutdown = NodePath("../AnimacionCrtShutdown")
 anchors_preset = 15
 anchor_left = 0.0
 anchor_top = 0.0

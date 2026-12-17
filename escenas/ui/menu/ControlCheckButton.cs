@@ -28,11 +28,11 @@ public partial class ControlCheckButton : HBoxContainer
 
     private Label _label;
     public Label Label =>
-        _label ??= UtilidadesNodos.ObtenerNodoDeTipo<Label>(this);
+        _label ??= GetNode<Label>("%Label");
 
     private CheckButtonPersonalizado _checkButton;
     public CheckButtonPersonalizado CheckButton =>
-        _checkButton ??= UtilidadesNodos.ObtenerNodoDeTipo<CheckButtonPersonalizado>(this);
+        _checkButton ??= GetNode<CheckButtonPersonalizado>("%CheckButton");
 
     public override void _Ready()
     {

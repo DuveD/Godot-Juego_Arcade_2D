@@ -37,22 +37,22 @@ public partial class PanelContainerPerfiles : ContenedorMenu
 
     public override void _Ready()
     {
-        _slotPerfil1 = GetNode<SlotPerfil>("VBoxContainer/ContainerPerfiles/SlotPerfil1");
+        _slotPerfil1 = GetNode<SlotPerfil>("%SlotPerfil1");
         _slotPerfil1.NumeroSlot = 1;
-        _slotPerfil2 = GetNode<SlotPerfil>("VBoxContainer/ContainerPerfiles/SlotPerfil2");
+        _slotPerfil2 = GetNode<SlotPerfil>("%SlotPerfil2");
         _slotPerfil2.NumeroSlot = 2;
-        _slotPerfil3 = GetNode<SlotPerfil>("VBoxContainer/ContainerPerfiles/SlotPerfil3");
+        _slotPerfil3 = GetNode<SlotPerfil>("%SlotPerfil3");
         _slotPerfil3.NumeroSlot = 3;
 
         _slotPerfil1.Pressed += () => EmitSignal(SignalName.OnSlotSeleccionadoPressed, _slotPerfil1);
         _slotPerfil2.Pressed += () => EmitSignal(SignalName.OnSlotSeleccionadoPressed, _slotPerfil2);
         _slotPerfil3.Pressed += () => EmitSignal(SignalName.OnSlotSeleccionadoPressed, _slotPerfil3);
 
-        _buttonAtras = GetNode<ButtonPersonalizado>("VBoxContainer/ContainerBotones/ButtonAtras");
-        _buttonBorrar = GetNode<ButtonPersonalizado>("VBoxContainer/ContainerBotones/ButtonBorrar");
+        _buttonAtras = GetNode<ButtonPersonalizado>("%ButtonAtras");
+        _buttonBorrar = GetNode<ButtonPersonalizado>("%ButtonBorrar");
         _buttonBorrar.Toggled += ButtonBorrarToggled;
 
-        _containerBotones = GetNode<HBoxContainer>("VBoxContainer/ContainerBotones");
+        _containerBotones = GetNode<HBoxContainer>("%ContainerBotones");
 
         base._Ready();
 
