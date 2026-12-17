@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Primerjuego2D.escenas.modelos.interfaces;
-using Primerjuego2D.nucleo.constantes;
 using Primerjuego2D.nucleo.utilidades;
 using Primerjuego2D.nucleo.utilidades.log;
 
@@ -40,11 +39,15 @@ public abstract partial class ContenedorMenu : Container
         this.VisibilityChanged += OnVisibilityChanged;
         OnVisibilityChanged();
         ConfigurarElementosConFoco();
+
+        // Teclado/mando o ratón lo detecta GestorMenus; aquí solo reaccionamos al cambio.
+        Global.Instancia.OnNavegacionTecladoCambiado += OnNavegacionTecladoCambiado;
     }
 
     public override void _ExitTree()
     {
         this.VisibilityChanged -= OnVisibilityChanged;
+        Global.Instancia.OnNavegacionTecladoCambiado -= OnNavegacionTecladoCambiado;
         Global.GestorMenus?.Quitar(this);
     }
 
@@ -230,71 +233,6 @@ public abstract partial class ContenedorMenu : Container
     public void OnElementoConFocoFocusEntered(Control control)
     {
         this.UltimoElementoConFoco = control;
-    }
-
-    public override void _Input(InputEvent @event)
-    {
-        if (!EjecutarAccion)
-            return;
-
-        DetectarMetodoDeEntrada(@event);
-    }
-
-    private void DetectarMetodoDeEntrada(InputEvent @event)
-    {
-        // Teclado o mando: navegación por foco.
-        bool teclaOBotonPulsado = @event is InputEventKey { Pressed: true } || @event is InputEventJoypadButton { Pressed: true };
-        if (teclaOBotonPulsado)
-        {
-            if (!Global.NavegacionTeclado)
-            {
-                Global.NavegacionTeclado = true;
-                OnNavegacionTecladoCambiado(Global.NavegacionTeclado);
-
-                // Esto lo hacemos por si ya existe algún elemento con foco "especial" cómo un LineEdit, que puede tener foco aunque naveguemos con teclado.
-                var focoActual = GetViewport().GuiGetFocusOwner();
-                if (focoActual == null)
-                {
-                    // Filtramos escape para que el contenedor recoja la ación.
-                    if (!@event.IsActionPressed(ConstantesAcciones.UI_ATRAS))
-                    {
-                        GrabFocusUltimoElementoConFoco();
-                        AcceptEvent();
-                    }
-                }
-            }
-        }
-        else if (@event is InputEventMouse inputEventMouse)
-        {
-            if (Global.NavegacionTeclado)
-            {
-                Global.NavegacionTeclado = false;
-                OnNavegacionTecladoCambiado(Global.NavegacionTeclado);
-            }
-
-            // Esto lo hacemos para, si es un evento de clic, sólo quitar el foco si el click es fuera del control para poder hacer clicks en botones.
-            if (!UtilidadesControles.IsMouseMovementEvent(inputEventMouse))
-                QuitarFocoSiClickFuera(inputEventMouse);
-        }
-    }
-
-    private void QuitarFocoSiClickFuera(InputEventMouse inputEventMouse)
-    {
-        var focoActual = GetViewport().GuiGetFocusOwner();
-
-        if (focoActual == null)
-            return;
-
-        // Rectángulo global del control
-        Rect2 rectGlobal = focoActual.GetGlobalRect();
-
-        // Si el click está fuera del rectángulo
-        if (!rectGlobal.HasPoint(inputEventMouse.GlobalPosition))
-        {
-            GetViewport().GuiReleaseFocus();
-
-            LoggerJuego.Trace($"({Name}) Foco quitado por click fuera.");
-        }
     }
 
     private void OnActivarNavegacionTeclado()
