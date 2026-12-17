@@ -127,7 +127,8 @@ public partial class ContenedorMenuPrincipal : ContenedorMenu
         await ToSignal(_AnimacionCrtShutdown, AnimacionCrtShutdown.SignalName.AnimacionFinalizada);
         await Task.Delay(300);
 
-        this.GetTree().Quit();
+        // Sale esperando antes a que terminen los guardados pendientes.
+        Global.SalirDelJuego();
     }
 
     override public void _ExitTree()

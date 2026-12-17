@@ -53,11 +53,19 @@ public partial class ContenedorMenuPerfiles : CenterContainer
     {
         Global.IndicadorCarga.Mostrar();
 
+        // Esperamos un frame para que el indicador se dibuje antes de empezar a trabajar.
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
+        // Los ids se leen de Ajustes en el hilo principal; en segundo plano solo se leen los archivos.
+        string idSlot1 = Ajustes.IdPerfilSlot1;
+        string idSlot2 = Ajustes.IdPerfilSlot2;
+        string idSlot3 = Ajustes.IdPerfilSlot3;
+
         _perfiles = await Task.Run(() => new List<Perfil>
         {
-            GestorPerfiles.CargarPerfil(Ajustes.IdPerfilSlot1),
-            GestorPerfiles.CargarPerfil(Ajustes.IdPerfilSlot2),
-            GestorPerfiles.CargarPerfil(Ajustes.IdPerfilSlot3)
+            GestorPerfiles.CargarPerfil(idSlot1),
+            GestorPerfiles.CargarPerfil(idSlot2),
+            GestorPerfiles.CargarPerfil(idSlot3)
         });
 
         Global.IndicadorCarga.Esconder();
@@ -162,17 +170,17 @@ public partial class ContenedorMenuPerfiles : CenterContainer
         if (_slotSeleccionado == null) return;
 
         Global.IndicadorGuardado.Mostrar();
+
+        // Esperamos un frame para que el indicador se dibuje antes de empezar a trabajar.
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
-        Perfil nuevoPerfil = await Task.Run(() =>
-        {
-            string idPerfil = GestorPerfiles.GenerarIdPerfil();
-            Perfil nuevoPerfil = new(idPerfil, nombrePerfil, DateTime.UtcNow, null);
-            GestorPerfiles.InicializarPerfil(nuevoPerfil);
-            GestorPerfiles.GuardarPerfil(nuevoPerfil);
+        // El perfil y la copia de sus datos se crean en el hilo principal; en segundo plano solo se escribe el archivo.
+        string idPerfil = GestorPerfiles.GenerarIdPerfil();
+        Perfil nuevoPerfil = new(idPerfil, nombrePerfil, DateTime.UtcNow, null);
+        GestorPerfiles.InicializarPerfil(nuevoPerfil);
+        ConfigFile archivoPerfil = GestorPerfiles.CrearArchivoPerfil(nuevoPerfil);
 
-            return nuevoPerfil;
-        });
+        await Task.Run(() => GestorPerfiles.GuardarArchivoPerfil(idPerfil, archivoPerfil));
 
         _slotSeleccionado.Perfil = nuevoPerfil;
         _perfiles[_slotSeleccionado.NumeroSlot - 1] = nuevoPerfil;
@@ -196,10 +204,12 @@ public partial class ContenedorMenuPerfiles : CenterContainer
         if (perfil == null) return;
 
         Global.IndicadorGuardado.Mostrar();
+
+        // Esperamos un frame para que el indicador se dibuje antes de empezar a trabajar.
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
         // El estado compartido (lista de perfiles y ajustes) se modifica en el hilo principal;
-        // en segundo plano solo borramos el archivo.
+        // en segundo plano solo se borra el archivo.
         _perfiles[slotPerfil.NumeroSlot - 1] = null;
         Ajustes.SetIdPerfil(slotPerfil.NumeroSlot, null);
 

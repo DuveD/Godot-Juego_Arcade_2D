@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using System.Threading.Tasks;
 using Godot;
 using Primerjuego2D.escenas.sistema;
@@ -37,7 +36,16 @@ public partial class Global : Node
 
     public static Global Instancia;
 
-    private static readonly SemaphoreSlim _semaforoGuardado = new(1, 1);
+    // Estado del guardado en segundo plano del perfil activo (ver GuardarPerfilActivo).
+    private static bool _escribiendoPerfil = false;
+    private static string _idPerfilPendienteDeGuardar;
+    private static ConfigFile _archivoPerfilPendienteDeGuardar;
+    private static Task _escrituraPerfilEnCurso = Task.CompletedTask;
+
+    // Tiempo máximo que se espera a un guardado pendiente al cerrar, para que el juego no se quede colgado si falla.
+    private const int ESPERA_MAXIMA_GUARDADO_AL_SALIR_MS = 5000;
+
+    private static bool _saliendo = false;
 
     private GestorColor _gestorColor;
     public static GestorColor GestorColor => Global.Instancia._gestorColor;
@@ -68,6 +76,10 @@ public partial class Global : Node
 
     public override void _Ready()
     {
+        // Desactivamos el cierre automático: al cerrar la ventana Godot nos avisa (NotificationWMCloseRequest)
+        // y somos nosotros quienes salimos, después de terminar los guardados pendientes.
+        GetTree().AutoAcceptQuit = false;
+
         // Informar idioma.
         Idioma idioma = Ajustes.Idioma;
         GestorIdioma.CambiarIdioma(idioma);
@@ -92,6 +104,40 @@ public partial class Global : Node
         LoggerJuego.Trace(this.Name + " Ready.");
     }
 
+    public override void _Notification(int what)
+    {
+        // El jugador ha cerrado la ventana (la X, Alt+F4...).
+        if (what == NotificationWMCloseRequest)
+            SalirDelJuego();
+    }
+
+    /// <summary>
+    /// Cierra el juego esperando antes a que terminen los guardados pendientes.
+    /// Es la única forma de salir: no se debe llamar a GetTree().Quit() directamente.
+    /// </summary>
+    public static async void SalirDelJuego()
+    {
+        // Evita salir dos veces si llegan varias peticiones de cierre.
+        if (_saliendo)
+            return;
+
+        _saliendo = true;
+
+        if (!_escrituraPerfilEnCurso.IsCompleted)
+        {
+            LoggerJuego.Info("Esperando a que termine el guardado pendiente antes de salir.");
+
+            Task esperaMaxima = Task.Delay(ESPERA_MAXIMA_GUARDADO_AL_SALIR_MS);
+            Task primeraEnTerminar = await Task.WhenAny(_escrituraPerfilEnCurso, esperaMaxima);
+
+            if (primeraEnTerminar == esperaMaxima)
+                LoggerJuego.Error("El guardado pendiente no terminó a tiempo; se sale igualmente.");
+        }
+
+        LoggerJuego.Info("Saliendo del juego.");
+        Global.Instancia.GetTree().Quit();
+    }
+
     public override void _ExitTree()
     {
         // Al salir del juego cerramos el fichero de log. Si después se escribe alguna línea más, se vuelve a abrir
@@ -114,9 +160,13 @@ public partial class Global : Node
 
         IndicadorCarga.Mostrar();
 
+        // Esperamos un frame para que el indicador se dibuje antes de empezar a trabajar.
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
-        Perfil perfilActivo = await Task.Run(() => GestorPerfiles.CargarPerfil(Ajustes.IdPerfilActivo));
+        // La lectura se hace en segundo plano; el perfil que devuelve es un objeto nuevo
+        // que nadie más usa hasta que volvemos al hilo principal.
+        string idPerfilActivo = Ajustes.IdPerfilActivo;
+        Perfil perfilActivo = await Task.Run(() => GestorPerfiles.CargarPerfil(idPerfilActivo));
 
         if (perfilActivo != null)
         {
@@ -151,31 +201,49 @@ public partial class Global : Node
         IndicadorGuardado.Esconder();
     }
 
-    public static async void GuardarPerfilActivo()
+    /// <summary>
+    /// Guarda el perfil activo en segundo plano, con el patrón habitual en juegos grandes:
+    /// 1. Se copian los datos en el hilo principal.
+    /// 2. Un hilo de fondo escribe esa copia, sin bloquear el juego.
+    /// 3. Solo hay un escritor a la vez; si llegan peticiones mientras escribe, al terminar escribe solo la más reciente.
+    /// </summary>
+    public static void GuardarPerfilActivo()
     {
         Perfil perfil = Global.PerfilActivo;
         if (perfil == null)
             return;
 
-        // Copiamos los datos en el hilo principal: el hilo de fondo solo escribe esta copia,
-        // así no lee el perfil mientras el juego lo modifica.
-        ConfigFile archivoPerfil = GestorPerfiles.CrearArchivoPerfil(perfil);
+        // 1. Copia en el hilo principal: el hilo de fondo solo escribe esta copia,
+        //    así nunca lee el perfil mientras el juego lo sigue modificando.
+        //    Si había otra copia esperando, esta la sustituye porque es más reciente.
+        _idPerfilPendienteDeGuardar = perfil.Id;
+        _archivoPerfilPendienteDeGuardar = GestorPerfiles.CrearArchivoPerfil(perfil);
 
+        // 3. Un único escritor: si ya se está escribiendo, él recogerá esta copia al terminar.
+        if (_escribiendoPerfil)
+            return;
+
+        // Guardamos la tarea para que SalirDelJuego pueda esperar a que termine.
+        _escrituraPerfilEnCurso = EscribirPerfilesPendientes();
+    }
+
+    private static async Task EscribirPerfilesPendientes()
+    {
+        _escribiendoPerfil = true;
         IndicadorGuardado.Mostrar();
 
-        await Global.Instancia.ToSignal(Global.Instancia.GetTree(), SceneTree.SignalName.ProcessFrame);
+        // 2. Escritura en segundo plano. Después de cada await seguimos en el hilo principal
+        //    (Godot lo garantiza), así que estas variables solo se tocan desde él y no hace falta lock.
+        while (_archivoPerfilPendienteDeGuardar != null)
+        {
+            string idPerfil = _idPerfilPendienteDeGuardar;
+            ConfigFile archivoPerfil = _archivoPerfilPendienteDeGuardar;
+            _archivoPerfilPendienteDeGuardar = null;
 
-        // Un guardado cada vez: dos escrituras a la vez usarían el mismo archivo temporal.
-        await _semaforoGuardado.WaitAsync();
-        try
-        {
-            await Task.Run(() => GestorPerfiles.GuardarArchivoPerfil(perfil.Id, archivoPerfil));
-        }
-        finally
-        {
-            _semaforoGuardado.Release();
+            await Task.Run(() => GestorPerfiles.GuardarArchivoPerfil(idPerfil, archivoPerfil));
         }
 
+        _escribiendoPerfil = false;
         IndicadorGuardado.Esconder();
     }
 }

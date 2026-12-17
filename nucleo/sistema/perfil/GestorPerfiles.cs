@@ -119,8 +119,9 @@ public static class GestorPerfiles
     }
 
     /// <summary>
-    /// Crea un archivo con una copia de los datos del perfil. Se debe llamar desde el hilo principal
-    /// para que el perfil no cambie mientras se copia; el archivo resultante se puede guardar en otro hilo.
+    /// Crea un archivo con una copia de los datos del perfil, listo para guardarlo con GuardarArchivoPerfil.
+    /// Se debe llamar desde el hilo principal, para que el perfil no cambie mientras se copia;
+    /// el archivo resultante sí se puede guardar desde un hilo de fondo.
     /// </summary>
     public static ConfigFile CrearArchivoPerfil(Perfil perfil)
     {
