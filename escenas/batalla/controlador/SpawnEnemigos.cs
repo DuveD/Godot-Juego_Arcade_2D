@@ -22,6 +22,8 @@ public partial class SpawnEnemigos : Control
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, PackedSceneEnemigo);
+
         LoggerJuego.Trace(this.Name + " Ready.");
 
         this.TimerSpawnEnemigo = GetNode<Timer>("TimerSpawnEnemigo");

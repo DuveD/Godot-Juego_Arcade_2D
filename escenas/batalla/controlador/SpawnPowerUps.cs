@@ -40,6 +40,10 @@ public partial class SpawnPowerUps : Control
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, PowerUpImanMonedaPackedScene);
+        UtilidadesNodos.ComprobarExportAsignado(this, PowerUpInvulnerabilidadPackedScene);
+        UtilidadesNodos.ComprobarExportAsignado(this, BotiquinPackedScene);
+
         LoggerJuego.Trace(this.Name + " Ready.");
     }
 

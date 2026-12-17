@@ -20,6 +20,8 @@ public partial class GestorNotificacionLogros : Node
     private bool _procesando;
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, EscenaContenedorLogro);
+
         _canvasLayer = GetNode<CanvasLayer>("CanvasLayer");
         UtilidadesLayer.AjustarLayerNodo(_canvasLayer, ConstantesLayer.NOTIFICACIONES);
     }

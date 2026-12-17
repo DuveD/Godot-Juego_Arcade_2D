@@ -69,6 +69,11 @@ public partial class ContenedorMenuPerfiles : CenterContainer
 
         Global.IndicadorCarga.Esconder();
 
+        // Mientras se cargaba, el menú puede haberse liberado (por ejemplo, al empezar la partida):
+        // después de un await hay que comprobarlo antes de tocar sus nodos.
+        if (!IsInstanceValid(this) || !IsInsideTree())
+            return;
+
         PanelContainerPerfiles.ConfigurarSlots(_perfiles);
     }
 

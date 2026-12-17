@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Godot;
 using Primerjuego2D.nucleo.utilidades.log;
@@ -8,6 +9,21 @@ namespace Primerjuego2D.nucleo.utilidades;
 
 public static class UtilidadesNodos
 {
+    /// <summary>
+    /// Comprueba que una referencia [Export] obligatoria está asignada en el inspector.
+    /// Si falta, muestra un error claro al cargar la escena en lugar de fallar más tarde al usarla.
+    /// El nombre del campo lo rellena el compilador ([CallerArgumentExpression]): basta con llamar
+    /// a ComprobarExportAsignado(this, MiCampo).
+    /// </summary>
+    public static bool ComprobarExportAsignado(Node nodo, object valor, [CallerArgumentExpression(nameof(valor))] string nombreCampo = "")
+    {
+        if (valor != null)
+            return true;
+
+        GD.PushError($"{nodo.Name}: falta asignar '{nombreCampo}' en el inspector.");
+        return false;
+    }
+
     /// <summary>
     /// Pausa o reanuda el nodo y todo su árbol.
     /// </summary>

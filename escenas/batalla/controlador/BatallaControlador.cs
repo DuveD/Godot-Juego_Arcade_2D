@@ -77,6 +77,9 @@ public partial class BatallaControlador : Control
     {
         LoggerJuego.Trace(this.Name + " Ready.");
 
+        UtilidadesNodos.ComprobarExportAsignado(this, BatallaHUD);
+        UtilidadesNodos.ComprobarExportAsignado(this, Jugador);
+
         this.SpawnEnemigos = GetNode<SpawnEnemigos>("SpawnEnemigos");
         this.SpawnMonedas = GetNode<SpawnMonedas>("SpawnMonedas");
         this.SpawnPowerUps = GetNode<SpawnPowerUps>("SpawnPowerUps");

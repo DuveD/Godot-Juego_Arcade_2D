@@ -31,6 +31,8 @@ public partial class ContenedorMenuPrincipal : ContenedorMenu
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, _AnimacionCrtShutdown);
+
         _ButtonEmpezarPartida = GetNode<ButtonEmpezarPartida>("%ButtonEmpezarPartida");
         _ButtonEmpezarPartidaSinPerfil = GetNode<ButtonPersonalizado>("%ButtonEmpezarPartidaSinPerfil");
         _ButtonPerfil = GetNode<ButtonPersonalizado>("%ButtonPerfil");

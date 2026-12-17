@@ -44,6 +44,9 @@ public partial class SpawnMonedas : Control
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, MonedaPackedScene);
+        UtilidadesNodos.ComprobarExportAsignado(this, MonedaEspecialPackedScene);
+
         LoggerJuego.Trace(this.Name + " Ready.");
 
         this.TextoFlotanteScene = GD.Load<PackedScene>(UtilidadesNodos.ObtenerRutaEscena<TextoFlotante>());

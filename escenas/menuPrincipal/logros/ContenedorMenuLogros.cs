@@ -25,6 +25,9 @@ public partial class ContenedorMenuLogros : ContenedorMenu
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, ContenedorLogroUnicoScene);
+        UtilidadesNodos.ComprobarExportAsignado(this, ContenedorLogroContadorScene);
+
         _ScrollContainer = GetNode<ScrollContainer>("%ScrollContainer");
         _VBoxContainerLogros = GetNode<VBoxContainer>("%VBoxContainerLogros");
         _ButtonAtras = GetNode<ButtonPersonalizado>("%ButtonAtras");

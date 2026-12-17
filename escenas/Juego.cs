@@ -24,6 +24,8 @@ public partial class Juego : Control
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, NodoCamara);
+
         LoggerJuego.Trace(this.Name + " Ready.");
 
         this._contenedorEscena = GetNode<Control>("ContenedorEscena");

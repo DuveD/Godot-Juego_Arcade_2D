@@ -30,6 +30,8 @@ public partial class BatallaHUD : CanvasLayer
 
     public override void _Ready()
     {
+        UtilidadesNodos.ComprobarExportAsignado(this, VidaSpriteScene);
+
         LoggerJuego.Trace(this.Name + " Ready.");
 
         this.MessageLabel = GetNode<Label>("Message");
